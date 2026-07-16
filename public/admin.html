@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>報名後台｜內湖無極金鳳寺</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: linear-gradient(160deg, #0b0d2e 0%, #1a0d3e 45%, #0d1a40 100%);
+    color: #f0eaff;
+    padding: 2rem 1rem 4rem;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f5d060 0%, #c9a227 60%, #f0c040 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .card {
+    background: rgba(12, 8, 45, 0.72);
+    border: 1px solid rgba(201, 162, 39, 0.28);
+    border-radius: 18px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .gate { max-width: 360px; margin: 4rem auto; }
+  label { display:block; font-size: 0.875rem; color: #b89ee0; margin-bottom: 0.5rem; }
+  input[type="password"] {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,162,39,0.28);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: #f0eaff;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  button {
+    width: 100%;
+    padding: 0.85rem;
+    background: linear-gradient(135deg, #c9a227 0%, #e8c040 50%, #c9a227 100%);
+    border: none;
+    border-radius: 12px;
+    color: #1a0a00;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(201,162,39,0.35);
+    color: #c9a227;
+    font-weight: 600;
+    width: auto;
+    padding: 0.6rem 1.2rem;
+    margin-top: 0;
+  }
+  .stats { display:flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .stat {
+    flex: 1;
+    min-width: 140px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.6rem; font-weight: 800; color: #f0d060; }
+  .stat .label { font-size: 0.8rem; color: #c9a0ff; margin-top: 0.25rem; }
+  .toolbar { display:flex; justify-content: space-between; align-items:center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid rgba(201,162,39,0.12); }
+  th { color: #9d6ec9; font-size: 0.75rem; letter-spacing: 0.05rem; text-transform: uppercase; }
+  td { color: #f0eaff; }
+  .error-msg { color: #ff8888; font-size: 0.85rem; margin-bottom: 1rem; display:none; }
+  .error-msg.show { display:block; }
+  .empty { text-align:center; color: #9d8ec9; padding: 2rem 0; }
+  #app { display:none; }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>✦ 內湖無極金鳳寺 · 報名後台 ✦</h1>
+
+  <div class="card gate" id="gate">
+    <label for="key">管理密碼</label>
+    <input type="password" id="key" placeholder="請輸入管理密碼" autocomplete="off">
+    <p class="error-msg" id="gate-error">密碼錯誤，請再試一次</p>
+    <button onclick="login()">登入後台</button>
+  </div>
+
+  <div id="app">
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-count">0</div><div class="label">報名筆數</div></div>
+      <div class="stat"><div class="num" id="stat-people">0</div><div class="label">總人數</div></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <span style="color:#9d8ec9;font-size:0.85rem">報名名單</span>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn-secondary" onclick="loadData()">↻ 重新整理</button>
+          <button class="btn-secondary" onclick="exportCsv()">⬇ 匯出 Excel(CSV)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr><th>編號</th><th>姓名</th><th>人數</th><th>交通方式</th><th>報名時間</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <div class="empty" id="empty-msg" style="display:none">目前還沒有報名資料</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var adminKey = sessionStorage.getItem('adminKey') || '';
+
+  async function login() {
+    var key = document.getElementById('key').value.trim();
+    var errEl = document.getElementById('gate-error');
+    errEl.classList.remove('show');
+    if (!key) return;
+
+    var ok = await tryLoad(key);
+    if (ok) {
+      adminKey = key;
+      sessionStorage.setItem('adminKey', key);
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+    } else {
+      errEl.classList.add('show');
+    }
+  }
+
+  async function tryLoad(key) {
+    try {
+      var res = await fetch('/api/admin?key=' + encodeURIComponent(key));
+      if (!res.ok) return false;
+      var data = await res.json();
+      renderData(data);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadData() { tryLoad(adminKey); }
+
+  function renderData(data) {
+    document.getElementById('stat-count').textContent = data.totalRegistrations;
+    document.getElementById('stat-people').textContent = data.totalPeople;
+
+    var tbody = document.getElementById('table-body');
+    tbody.innerHTML = '';
+    var emptyMsg = document.getElementById('empty-msg');
+
+    if (!data.results.length) {
+      emptyMsg.style.display = 'block';
+      return;
+    }
+    emptyMsg.style.display = 'none';
+
+    data.results.forEach(function (r) {
+      var tr = document.createElement('tr');
+      [r.id, r.name, r.count, r.transport, r.created_at].forEach(function (val) {
+        var td = document.createElement('td');
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportCsv() {
+    window.location.href = '/api/export?key=' + encodeURIComponent(adminKey);
+  }
+
+  // Auto-login if key already stored in this browser session
+  if (adminKey) {
+    tryLoad(adminKey).then(function (ok) {
+      if (ok) {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+      } else {
+        sessionStorage.removeItem('adminKey');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

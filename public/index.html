@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>內湖無極金鳳寺會靈報名網站</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: linear-gradient(160deg, #0b0d2e 0%, #1a0d3e 45%, #0d1a40 100%);
+      color: #f0eaff;
+      padding: 2rem 1rem 4rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Starfield */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(1px 1px at 82% 8%,  rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 52% 46%, rgba(255,220,100,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 28% 78%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 68% 62%, rgba(200,160,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 8%  72%, rgba(255,255,255,0.2)  0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 92% 82%, rgba(255,255,255,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 15%, rgba(200,180,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 35%, rgba(255,255,255,0.2) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 1.5rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,162,39,0.25);
+    }
+
+    .hero img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 480px;
+      object-position: center top;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11, 13, 46, 0.05) 0%,
+        rgba(11, 13, 46, 0.15) 40%,
+        rgba(11, 13, 46, 0.75) 75%,
+        rgba(11, 13, 46, 0.95) 100%
+      );
+    }
+
+    .hero-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 1.5rem 1.75rem;
+      text-align: center;
+    }
+
+    .hero-text .ornament {
+      font-size: 1.2rem;
+      letter-spacing: 0.5rem;
+      color: #c9a227;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f5d060 0%, #c9a227 60%, #f0c040 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05rem;
+      text-shadow: none;
+    }
+
+    .hero-text .dates {
+      color: #d4b04a;
+      font-size: 0.95rem;
+      letter-spacing: 0.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-text .subtitle {
+      color: #b8aee0;
+      font-size: 0.8rem;
+      letter-spacing: 0.05rem;
+    }
+
+    /* Gold divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.25rem 0 1.5rem;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,162,39,0.5), transparent);
+    }
+    .divider span { color: #c9a227; font-size: 0.9rem; }
+
+    /* ===== CARD ===== */
+    .card {
+      background: rgba(12, 8, 45, 0.72);
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(201,162,39,0.12);
+    }
+
+    .card-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9d6ec9;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ===== TEMPLES ===== */
+    .temple-list { list-style: none; }
+
+    .temple-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.12);
+    }
+    .temple-item:last-child { border-bottom: none; }
+
+    .temple-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: rgba(201, 162, 39, 0.1);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .temple-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f0eaff;
+      margin-bottom: 0.2rem;
+    }
+
+    .temple-deity {
+      font-size: 0.8rem;
+      color: #c9a227;
+    }
+
+    /* ===== FEE BOX ===== */
+    .fee-box {
+      background: rgba(124, 58, 237, 0.1);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .fee-box .fee-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    .fee-box .fee-text {
+      font-size: 0.875rem;
+      color: #c9a0ff;
+      line-height: 1.6;
+    }
+
+    .fee-box .fee-text strong { color: #f0d060; }
+
+    /* ===== FORM ===== */
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      color: #b89ee0;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .required { color: #f0c040; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: #f0eaff;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder { color: rgba(168, 160, 208, 0.4); }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #c9a227;
+      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.14);
+    }
+
+    /* Radio buttons */
+    .radio-group { display: flex; gap: 0.75rem; }
+
+    .radio-option { flex: 1; position: relative; }
+
+    .radio-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 0.5rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      color: #b89ee0;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .radio-option input[type="radio"]:checked + label {
+      background: rgba(201, 162, 39, 0.14);
+      border-color: #c9a227;
+      color: #f0d060;
+    }
+
+    /* Error */
+    .error-msg {
+      color: #ff8888;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+      padding: 0.5rem 0.75rem;
+      background: rgba(255, 80, 80, 0.08);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 80, 80, 0.2);
+    }
+    .error-msg.show { display: block; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #c9a227 0%, #e8c040 50%, #c9a227 100%);
+      background-size: 200% 100%;
+      border: none;
+      border-radius: 12px;
+      color: #1a0a00;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.08rem;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-position: right center;
+      box-shadow: 0 4px 24px rgba(201, 162, 39, 0.45);
+    }
+
+    .btn-submit:active:not(:disabled) { transform: scale(0.98); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* ===== SUCCESS SECTION ===== */
+    #success-section { display: none; }
+
+    .success-icon {
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .success-title {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f5d060, #c9a227);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+
+    .success-subtitle {
+      text-align: center;
+      color: #9d8ec9;
+      font-size: 0.875rem;
+      margin-bottom: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.1);
+      font-size: 0.9rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { color: #9d8ec9; }
+    .summary-value { color: #f0eaff; font-weight: 600; }
+
+    .info-note {
+      background: rgba(124, 58, 237, 0.1);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-radius: 10px;
+      padding: 0.875rem 1rem;
+      font-size: 0.825rem;
+      color: #c9a0ff;
+      line-height: 1.7;
+      margin-top: 1.25rem;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.875rem;
+      background: transparent;
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 12px;
+      color: #c9a227;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 0.75rem;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(201, 162, 39, 0.07); }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: rgba(157, 142, 201, 0.35);
+      font-size: 0.75rem;
+      letter-spacing: 0.1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== FORM SECTION ===== -->
+  <div id="form-section">
+
+    <div class="hero">
+      <img src="hero.jpg" alt="內湖無極金鳳寺">
+      <div class="hero-overlay"></div>
+      <div class="hero-text">
+        <div class="ornament">✦ ☽ ✦</div>
+        <h1>內湖無極金鳳寺</h1>
+        <div class="dates">會靈報名 · 2026 年 7 月 18 - 19 日</div>
+        <div class="subtitle">花蓮 ・ 台東 · 夜宿寶華山慈惠堂</div>
+      </div>
+    </div>
+
+    <div class="divider"><span>朝聖行程</span></div>
+
+    <!-- Temples -->
+    <div class="card">
+      <div class="card-title">✦ 參拜廟宇</div>
+      <ul class="temple-list">
+        <li class="temple-item">
+          <div class="temple-icon">⛩</div>
+          <div>
+            <div class="temple-name">花蓮港天宮</div>
+            <div class="temple-deity">第一天上午參拜</div>
+          </div>
+        </li>
+        <li class="temple-item">
+          <div class="temple-icon">🏛</div>
+          <div>
+            <div class="temple-name">台東寶華山慈惠堂</div>
+            <div class="temple-deity">第一天下午 · 夜宿地點</div>
+          </div>
+        </li>
+        <li class="temple-item">
+          <div class="temple-icon">🪷</div>
+          <div>
+            <div class="temple-name">花蓮勝安宮</div>
+            <div class="temple-deity">第二天下午參拜</div>
+          </div>
+        </li>
+        <li class="temple-item">
+          <div class="temple-icon">🪷</div>
+          <div>
+            <div class="temple-name">花蓮慈聖宮</div>
+            <div class="temple-deity">第二天下午參拜</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Itinerary -->
+    <div class="card">
+      <div class="card-title">✦ 詳細行程</div>
+      <ul class="temple-list">
+        <li class="temple-item">
+          <div class="temple-icon" style="font-size:0.85rem;font-weight:700;color:#c9a227;background:rgba(201,162,39,0.15);">7/18</div>
+          <div style="width:100%">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">06:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#f0eaff">內湖金鳳寺出發</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">10:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#f0eaff">花蓮港天宮</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">12:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#c9a227">花蓮港天宮午餐 🍽</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">16:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#f0eaff">台東寶華山慈惠堂</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">18:30</span>
+              <span style="flex:1;font-size:0.9rem;color:#c9a227">晚餐・寶華山便餐 🍱</span>
+            </div>
+          </div>
+        </li>
+        <li class="temple-item">
+          <div class="temple-icon" style="font-size:0.85rem;font-weight:700;color:#c9a227;background:rgba(201,162,39,0.15);">7/19</div>
+          <div style="width:100%">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">07:15</span>
+              <span style="flex:1;font-size:0.9rem;color:#c9a227">早餐 🍳</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">07:45</span>
+              <span style="flex:1;font-size:0.9rem;color:#f0eaff">團拜</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">11:30</span>
+              <span style="flex:1;font-size:0.9rem;color:#c9a227">花蓮午餐・慈惠堂鵝肉山海產 🦢</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">13:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#f0eaff">花蓮勝安宮</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">15:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#f0eaff">花蓮慈聖宮</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="color:#9d6ec9;font-size:0.8rem;min-width:3.2rem">19:00</span>
+              <span style="flex:1;font-size:0.9rem;color:#c9a227">蘇澳晚餐 🍽</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Fee note -->
+    <div class="fee-box">
+      <span class="fee-icon">💰</span>
+      <div class="fee-text">
+        <strong>活動費用</strong><br>
+        依實際報名人數確認後通知，屆時將個別告知每人應繳金額。
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="card">
+      <div class="card-title">✦ 填寫報名資料</div>
+      <form id="reg-form" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="name">姓名 <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="請輸入姓名" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="count">報名人數 <span class="required">*</span></label>
+          <input type="number" id="count" placeholder="請輸入人數" min="1" max="99" inputmode="numeric">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">交通方式 <span class="required">*</span></label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="transport" id="t-self" value="自行開車">
+              <label for="t-self">🚗 自行開車</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="transport" id="t-bus" value="搭車">
+              <label for="t-bus">🚌 搭車</label>
+            </div>
+          </div>
+        </div>
+
+        <p class="error-msg" id="error-msg" role="alert"></p>
+
+        <button type="submit" class="btn-submit" id="submit-btn">
+          送出報名 ✦
+        </button>
+
+      </form>
+    </div>
+
+  </div><!-- /form-section -->
+
+  <!-- ===== SUCCESS SECTION ===== -->
+  <div id="success-section">
+
+    <div class="hero" style="margin-bottom:1.25rem">
+      <img src="hero.jpg" alt="內湖無極金鳳寺" style="max-height:200px">
+      <div class="hero-overlay"></div>
+      <div class="hero-text">
+        <div class="ornament">✦ ☽ ✦</div>
+        <h1>內湖無極金鳳寺</h1>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="success-icon">🙏</div>
+      <div class="success-title">報名成功！</div>
+      <div class="success-subtitle">感謝您的報名<br>神明庇佑，一路平安順遂</div>
+
+      <div id="summary-info"></div>
+
+      <div class="info-note">
+        📋 您的報名資料已收到。<br>
+        確認人數後將另行通知費用與集合相關事宜，請保持手機暢通。
+      </div>
+    </div>
+
+    <button class="btn-secondary" onclick="resetForm()">← 返回重新填寫</button>
+
+  </div><!-- /success-section -->
+
+  <div class="footer">內湖無極金鳳寺 ✦ 2026</div>
+
+</div><!-- /container -->
+
+<script>
+  // 送到自家後端 API（Cloudflare Pages Functions + D1），不再依賴 Google Apps Script
+  async function saveToBackend(payload) {
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        return { success: false, message: data.error || '送出失敗，請稍後再試' };
+      }
+      return { success: true };
+    } catch (err) {
+      return { success: false, message: '網路連線異常，請稍後再試' };
+    }
+  }
+
+  document.getElementById('reg-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    var nameVal      = document.getElementById('name').value.trim();
+    var countVal     = parseInt(document.getElementById('count').value) || 0;
+    var transportEl  = document.querySelector('input[name="transport"]:checked');
+    var errorEl      = document.getElementById('error-msg');
+
+    function showErr(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.add('show');
+    }
+
+    errorEl.classList.remove('show');
+    if (!nameVal)       { showErr('請填寫姓名');     return; }
+    if (countVal < 1)   { showErr('人數至少填 1 人'); return; }
+    if (!transportEl)   { showErr('請選擇交通方式'); return; }
+
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = '送出中…';
+
+    var payload = {
+      name:      nameVal,
+      count:     countVal,
+      transport: transportEl.value
+    };
+
+    var result = await saveToBackend(payload);
+
+    if (!result.success) {
+      showErr(result.message || '送出失敗，請稍後再試');
+      btn.disabled = false;
+      btn.textContent = '送出報名 ✦';
+      return;
+    }
+
+    // Build summary using DOM (XSS-safe)
+    var summaryEl = document.getElementById('summary-info');
+    summaryEl.innerHTML = '';
+    var rows = [
+      ['活動', '內湖無極金鳳寺會靈 (7/18-19)'],
+      ['姓名', nameVal],
+      ['人數', countVal + ' 人'],
+      ['交通方式', transportEl.value]
+    ];
+    rows.forEach(function(row) {
+      var div = document.createElement('div');
+      div.className = 'summary-row';
+      var lbl = document.createElement('span');
+      lbl.className = 'summary-label';
+      lbl.textContent = row[0];
+      var val = document.createElement('span');
+      val.className = 'summary-value';
+      val.textContent = row[1];
+      div.appendChild(lbl);
+      div.appendChild(val);
+      summaryEl.appendChild(div);
+    });
+
+    document.getElementById('form-section').style.display = 'none';
+    document.getElementById('success-section').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    btn.disabled = false;
+    btn.textContent = '送出報名 ✦';
+  });
+
+  function resetForm() {
+    document.getElementById('reg-form').reset();
+    document.getElementById('error-msg').classList.remove('show');
+    document.getElementById('success-section').style.display = 'none';
+    document.getElementById('form-section').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

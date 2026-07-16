@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jinfeng-temple-registration",
+  "compatibility_date": "2026-07-01",
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jinfeng-registrations",
+      "database_id": "8ce86ea6-4085-4995-871d-1db30026e3d3",
+      "migrations_dir": "./migrations"
+    }
+  ]
+}
